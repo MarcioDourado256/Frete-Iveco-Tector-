@@ -1,0 +1,188 @@
+<div id="iveco-calculator" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; padding: 12px; border-radius: 12px; max-width: 420px; margin: 0 auto; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+  
+  <h2 style="text-align: center; font-size: 18px; color: #1e293b; margin-bottom: 12px; font-weight: 700;">Frete Iveco Tector</h2>
+
+  <!-- DADOS DA VIAGEM -->
+  <div style="background: #16a34a; color: white; padding: 8px; text-align: center; font-weight: bold; border-radius: 6px; margin-bottom: 10px; font-size: 14px;">
+    DADOS DA VIAGEM
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">KM DESTINO</label>
+    <input type="number" id="km_destino" value="3131" inputmode="numeric" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; box-sizing: border-box;" oninput="calcularFrete()" />
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">DURAÇÃO DA VIAGEM (IDA)</label>
+    <input type="text" id="duracao_viagem" readonly style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; background: #f1f5f9; box-sizing: border-box;" />
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">MÉDIA DE CONSUMO (km/l)</label>
+    <input type="number" id="media_consumo" value="3.5" step="0.1" inputmode="decimal" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; box-sizing: border-box;" oninput="calcularFrete()" />
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">LITROS POR KM</label>
+    <input type="text" id="litros_por_km" readonly style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; background: #f1f5f9; box-sizing: border-box;" />
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">PREÇO DIESEL S-10 (R$)</label>
+    <input type="number" id="preco_diesel" value="6.10" step="0.01" inputmode="decimal" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; box-sizing: border-box;" oninput="calcularFrete()" />
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <label style="display: block; font-size: 12px; font-weight: 600; color: #dc2626; margin-bottom: 4px;">COMBUSTÍVEL DIESEL S-10</label>
+    <input type="text" id="combustivel_diesel" readonly style="width: 100%; padding: 10px; border: 1px solid #f87171; border-radius: 6px; font-size: 16px; background: #fef2f2; color: #dc2626; font-weight: bold; box-sizing: border-box;" />
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">PREÇO ARLA32 (R$)</label>
+    <input type="number" id="preco_arla" value="4.50" step="0.01" inputmode="decimal" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; box-sizing: border-box;" oninput="calcularFrete()" />
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <label style="display: block; font-size: 12px; font-weight: 600; color: #dc2626; margin-bottom: 4px;">COMBUSTÍVEL ARLA32</label>
+    <input type="text" id="combustivel_arla" readonly style="width: 100%; padding: 10px; border: 1px solid #f87171; border-radius: 6px; font-size: 16px; background: #fef2f2; color: #dc2626; font-weight: bold; box-sizing: border-box;" />
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <label style="display: block; font-size: 12px; font-weight: 600; color: #dc2626; margin-bottom: 4px;">ALIMENTAÇÃO</label>
+    <input type="text" id="alimentacao" readonly style="width: 100%; padding: 10px; border: 1px solid #f87171; border-radius: 6px; font-size: 16px; background: #fef2f2; color: #dc2626; font-weight: bold; box-sizing: border-box;" />
+  </div>
+
+  <!-- GASTOS DA VIAGEM -->
+  <div style="background: #dc2626; color: white; padding: 8px; text-align: center; font-weight: bold; border-radius: 6px; margin: 15px 0 10px 0; font-size: 14px;">
+    GASTOS DA VIAGEM
+  </div>
+  <div style="margin-bottom: 15px;">
+    <input type="text" id="gastos_viagem" readonly style="width: 100%; padding: 10px; border: 1px solid #f87171; border-radius: 6px; font-size: 16px; background: #fef2f2; color: #dc2626; font-weight: bold; box-sizing: border-box; text-align: center;" />
+  </div>
+
+  <!-- CUSTO KM RODADO -->
+  <div style="background: #16a34a; color: white; padding: 8px; text-align: center; font-weight: bold; border-radius: 6px; margin-bottom: 10px; font-size: 14px;">
+    CUSTO KM RODADO
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">CUSTO DE DESLOCAMENTO DO SEU VEICULO</label>
+    <input type="text" id="custo_deslocamento" value="4,0738" readonly style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; background: #f1f5f9; box-sizing: border-box;" />
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">CUSTO DE CARGA E DESCARGA DO SEU VEICULO</label>
+    <input type="text" id="custo_carga" value="451,84" readonly style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; background: #f1f5f9; box-sizing: border-box;" />
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <label style="display: block; font-size: 12px; font-weight: bold; color: #1d4ed8; margin-bottom: 4px; text-align: center;">VALOR DE IDA</label>
+    <input type="text" id="valor_ida" readonly style="width: 100%; padding: 12px; border: 2px solid #2563eb; border-radius: 6px; font-size: 18px; background: #eff6ff; color: #1d4ed8; font-weight: bold; box-sizing: border-box; text-align: center;" />
+  </div>
+
+  <!-- DETALHAMENTO COM MOLDURA -->
+  <div style="background: #16a34a; color: white; padding: 8px; text-align: center; font-weight: bold; border-radius: 6px; margin-bottom: 10px; font-size: 14px;">
+    DETALHAMENTO
+  </div>
+
+  <div style="border: 2px dashed #94a3b8; padding: 12px; border-radius: 8px; background: #ffffff; margin-bottom: 15px;">
+    <div style="margin-bottom: 10px;">
+      <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">SALDO</label>
+      <input type="text" id="saldo" readonly style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; background: #f1f5f9; box-sizing: border-box;" />
+    </div>
+
+    <div style="margin-bottom: 10px;">
+      <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">MANUTENÇÃO CORRETIVA/PREVENTIVA (30%)</label>
+      <input type="text" id="manutencao" readonly style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; background: #f1f5f9; box-sizing: border-box;" />
+    </div>
+
+    <div style="margin-bottom: 10px;">
+      <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">COMISSÃO MOTORISTA (15%)</label>
+      <input type="text" id="comissao" readonly style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; background: #f1f5f9; box-sizing: border-box;" />
+    </div>
+
+    <div style="margin-bottom: 0;">
+      <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">FUNDO DE CAIXA (SALDO LÍQUIDO)</label>
+      <input type="text" id="fundo_caixa" readonly style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; background: #f1f5f9; box-sizing: border-box; font-weight: bold; color: #16a34a;" />
+    </div>
+  </div>
+
+  <!-- BOTÃO LIMPAR -->
+  <button onclick="limparCampos()" style="width: 100%; background: #dc2626; color: white; padding: 12px; border: none; border-radius: 6px; font-weight: bold; font-size: 16px; cursor: pointer; text-align: center;">
+    LIMPAR
+  </button>
+
+</div>
+
+<script>
+function formatarMoeda(valor) {
+  return valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function calcularFrete() {
+  // Entradas
+  let kmDestino = parseFloat(document.getElementById('km_destino').value) || 0;
+  let mediaConsumo = parseFloat(document.getElementById('media_consumo').value) || 1;
+  let precoDiesel = parseFloat(document.getElementById('preco_diesel').value) || 0;
+  let precoArla = parseFloat(document.getElementById('preco_arla').value) || 0;
+
+  // 1. Duração da Viagem (Ida) = KM Destino / 70 arredondado para cima com número inteiro
+  let duracaoViagem = Math.ceil(kmDestino / 70);
+  document.getElementById('duracao_viagem').value = duracaoViagem + " Horas";
+
+  // 2. Litros por KM = KM Destino / Média de Consumo
+  let litrosPorKm = mediaConsumo > 0 ? (kmDestino / mediaConsumo) : 0;
+  document.getElementById('litros_por_km').value = litrosPorKm.toFixed(4).replace('.', ',');
+
+  // 3. Combustível Diesel S-10 = Litros por KM * Preço Diesel S-10
+  // (Nota: litosPorKm é o total consumido na viagem gerado por kmDestino / mediaConsumo)
+  let totalLitros = litrosPorKm; 
+  let valDiesel = totalLitros * precoDiesel;
+  document.getElementById('combustivel_diesel').value = "R$ " + formatarMoeda(valDiesel);
+
+  // 4. Combustível Arla32 = Litros por KM * 0,05% * Preço Arla32
+  let valArla = totalLitros * 0.05 * precoArla;
+  document.getElementById('combustivel_arla').value = "R$ " + formatarMoeda(valArla);
+
+  // 5. Alimentação = Duração da Viagem / 10 * R$ 200,00
+  let valAlimentacao = (duracaoViagem / 10) * 200;
+  document.getElementById('alimentacao').value = "R$ " + formatarMoeda(valAlimentacao);
+
+  // 6. Gastos da Viagem = Diesel + Arla + Alimentação
+  let gastosViagem = valDiesel + valArla + valAlimentacao;
+  document.getElementById('gastos_viagem').value = "R$ " + formatarMoeda(gastosViagem);
+
+  // 7. Custo KM Rodado e Valor de Ida
+  let custoDeslocamento = 4.0738;
+  let custoCargaDescarga = 451.84;
+  let valorIda = (kmDestino * custoDeslocamento) + custoCargaDescarga + gastosViagem;
+  document.getElementById('valor_ida').value = "R$ " + formatarMoeda(valorIda);
+
+  // 8. Detalhamento (Saldo, Manutenção, Comissão, Fundo de Caixa)
+  let saldo = valorIda - gastosViagem;
+  document.getElementById('saldo').value = "R$ " + formatarMoeda(saldo);
+
+  // Manutenção corretiva/preventiva (30% do Saldo)
+  let manutencao = saldo * 0.30;
+  document.getElementById('manutencao').value = "R$ " + formatarMoeda(manutencao);
+
+  // Comissão Motorista (15% do Valor de Ida)
+  let comissao = valorIda * 0.15;
+  document.getElementById('comissao').value = "R$ " + formatarMoeda(comissao);
+
+  // Saldo de Caixa / Fundo de Caixa = Saldo - Manutenção (30%) - Comissão (15%)
+  let fundoCaixa = saldo - manutencao - comissao;
+  document.getElementById('fundo_caixa').value = "R$ " + formatarMoeda(fundoCaixa);
+}
+
+function limparCampos() {
+  document.getElementById('km_destino').value = '';
+  document.getElementById('media_consumo').value = '';
+  document.getElementById('preco_diesel').value = '';
+  document.getElementById('preco_arla').value = '';
+  calcularFrete();
+}
+
+// Executa o cálculo inicial ao carregar a página
+window.onload = calcularFrete;
+</script>
